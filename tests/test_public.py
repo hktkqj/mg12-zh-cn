@@ -2,8 +2,8 @@
 from pathlib import Path
 import hashlib
 import sys
+import tempfile
 import unittest
-import re
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
@@ -13,6 +13,8 @@ import terminology as terms
 from pages import pages
 from glyphs import Renderer
 from title_fix import small_font
+from package import NAME, VERSION, installer_files, make_zip, verify_release
+from mgraw import DATA, as_json, load_json, sha
 
 
 def chunk(body):
@@ -53,6 +55,34 @@ class Tests(unittest.TestCase):
         for bad in (b"",MAGIC+b"x",MAGIC+OP.pack(0,0),MAGIC+OP.pack(0,2),
                     MAGIC+OP.pack(9,1),MAGIC+OP.pack(INSERT,1)):
             with self.assertRaises(ValueError):apply(b"a",bad,1)
+
+    def test_release(self):
+        files = installer_files()
+        originals = load_json(DATA/"originals.json")
+        games = {}
+        for game in GAMES:
+            patch = MAGIC + OP.pack(INSERT, 1) + b"x"
+            files[game+".mgdelta"] = patch
+            games[game] = dict(en=originals[game]["en"], zh=sha(b"x"), patch=sha(patch), size=1)
+        files["manifest.json"] = as_json(dict(version=VERSION, appid=2131680, games=games))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/NAME
+            def write(members):
+                path.write_bytes(make_zip(members))
+                digest = sha(path.read_bytes())
+                Path(str(path)+".sha256").write_bytes(f"{digest}  {NAME}\n".encode())
+                return digest
+            digest = write(files)
+            self.assertEqual(verify_release(path), digest)
+            path.write_bytes(b"truncated")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                verify_release(path)
+            for name in ("Manage.ps1", "mg2.mgdelta"):
+                write({**files, name: files[name]+b"changed"})
+                with self.assertRaises(ValueError):
+                    verify_release(path)
+            with self.assertRaisesRegex(ValueError, "unexpected file"):
+                make_zip({**files, "debug.raw": b"dummy"})
 
     def test_ranks(self):
         matcher=terms.matcher(terms.load_terms())

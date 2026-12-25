@@ -1,7 +1,6 @@
 """Offline consumer acceptance test. Use only new isolated fixtures, never live targets."""
 import argparse
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,7 +8,7 @@ import sys
 import zipfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
-from package import MEMBERS, NAME, ROOT
+from package import NAME, ROOT, verify_release
 from mgraw import sha, require, load_json
 
 
@@ -21,12 +20,11 @@ def main():
     args=p.parse_args()
     shell=shutil.which("pwsh")
     require(shell is not None,"PowerShell 7 required")
-    require(sha(args.zip.read_bytes())==Path(str(args.zip)+".sha256").read_text().split()[0],"ZIP mismatch")
+    verify_release(args.zip)
     root=args.work.resolve()/"Steam Library"/"steamapps"/"common"/"测试 MG and MG2"
     args.work.mkdir(parents=True,exist_ok=False)
     root.mkdir(parents=True)
     with zipfile.ZipFile(args.zip) as z:
-        require(len(z.namelist())==len(MEMBERS) and set(z.namelist())==MEMBERS,"unexpected file list")
         z.extractall(root)
     pkg=root/"MG12-ZH"
     meta=load_json(pkg/"manifest.json")["games"]
@@ -53,12 +51,20 @@ def main():
     check("Check",en,auto=True)
     require(not any(b.exists() for b in backups.values()),"Check created a backup")
     acf=root.parents[1]/"appmanifest_2131680.acf"
-    acf.write_text('"buildid" "0"')
-    check("Install",en,True)
+    # A matching Steam build must not authorize even a one-byte change in either RAW.
     acf.write_text('"buildid" "20367927"')
-    target["mg2"].write_bytes(b"unknown")
-    check("Install",("en",sha(b"unknown")),True)
-    target["mg2"].write_bytes(originals["mg2"])
+    for game in games:
+        changed=bytearray(originals[game])
+        changed[-1]^=1
+        target[game].write_bytes(changed)
+        states=tuple(sha(changed) if g==game else "en" for g in games)
+        check("Check",states,True)
+        check("Install",states,True)
+        require(not any(b.exists() for b in backups.values()),"bad RAW created a backup")
+        target[game].write_bytes(originals[game])
+    # Unchanged resources must work across Steam updates, including restore.
+    acf.write_text('"buildid" "99999999"')
+    check("Check",en)
     delta=pkg/"mg2.mgdelta"
     saved=delta.read_bytes()
     delta.write_bytes(saved[:-1])

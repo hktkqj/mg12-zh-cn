@@ -3,8 +3,8 @@ import re
 import os
 from pathlib import Path
 from mgraw import Archive, BE16, GAMES, TOKEN, DATA, as_json, load_json, require, sha
-from fonts import double_map, single, glyph, BASE
-from glyphs import Renderer, pixels, png, pack
+from fonts import double_map, single, BASE
+from glyphs import Renderer, pixels, pack
 
 EXTRA={0x8140, 0x8177, 0x8178, 0x8187, 0x8145}
 

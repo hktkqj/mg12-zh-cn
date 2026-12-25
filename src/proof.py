@@ -1,4 +1,4 @@
-"""Read glyphs out of the final archives for a local proof sheet and verify visible lines."""
+"""Read glyphs from the final archives and verify visible line widths."""
 import re
 from collections import Counter
 import p1

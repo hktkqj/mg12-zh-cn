@@ -13,7 +13,7 @@ $python = '.\.venv\Scripts\python.exe'
 & $python -B -X utf8 .\src\package.py --game $game
 ```
 
-只运行 6 项公开测试时不需要游戏。实际构建优先读取英文原件。若已使用发行版安装，则自动读取游戏目录下的 `_mg12zh\20367927` 备份。若使用其他本地备份，可追加 `--originals 'D:\private\originals'`。该目录下须有 `mg1\english.raw` 和 `mg2\english.raw`。日文对照始终取自游戏目录。
+单元测试无需游戏文件。实际构建优先读取英文原件。若已使用发行版安装，则自动读取游戏目录下的 `_mg12zh\20367927` 备份。若使用其他本地备份，可追加 `--originals 'D:\private\originals'`。该目录下须有 `mg1\english.raw` 和 `mg2\english.raw`。日文对照始终取自游戏目录。
 
 成品在被 Git 忽略的 `dist`。构建器会核对输入 SHA-256、空工程重建、正文指令、每个块和字形、差分往返及 ZIP 文件名单。禁止使用 Python 的 -O 优化选项。已有同名且内容不同的成品时，传入 `--out .\dist\next` 使用新目录。
 
@@ -23,7 +23,7 @@ $python = '.\.venv\Scripts\python.exe'
 & $python -B -X utf8 .\tests\smoke.py --originals 'D:\private\originals' --work '.\private\acceptance-01'
 ```
 
-要求全新工作目录，内含测试用的两份原件、重建资源及备份。测试调用 ZIP 内的 PowerShell 脚本，覆盖正确与错误版本、未知输入、截断补丁、原版和已安装状态下的离线校验、安装、重复安装、备份损坏、恢复及重复恢复。关闭游戏和合集启动器后运行。测试目录不可发布。
+要求全新工作目录，内含测试用的两份原件、重建资源及备份。测试调用 ZIP 内的 PowerShell 脚本，验证缺少 Steam 清单时可以校验、BuildID 改变时可以安装和恢复、任一原件改变一个字节时拒绝校验和安装。测试还覆盖截断补丁、重复安装、已安装状态下的离线校验、备份损坏及重复恢复。关闭游戏和合集启动器后运行。测试目录不可发布。
 
 ## 文件职责
 

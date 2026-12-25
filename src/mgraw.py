@@ -3,7 +3,6 @@ import hashlib
 import json
 import re
 import struct
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 

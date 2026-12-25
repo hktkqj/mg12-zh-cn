@@ -70,8 +70,8 @@ if (!$GameDir) {
 }
 $root=(Get-Item -LiteralPath $GameDir).FullName
 $manifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw -Encoding utf8 | ConvertFrom-Json
-if ($manifest.build -ne 20367927 -or $manifest.appid -ne 2131680) {throw '版本清单不匹配。'}
-Write-Host "MG1 / MG2 简体中文 $($manifest.version)    Steam Build 20367927"
+if ($manifest.appid -ne 2131680) {throw '补丁清单的 AppID 不匹配。'}
+Write-Host "MG1 / MG2 简体中文 $($manifest.version)    资源校验 SHA-256"
 Write-Host $root
 if ($Action -eq 'Menu') {
     Write-Host '[1] 安装中文   [2] 恢复英文   [3] 离线校验补丁   [4] 查看状态   [回车] 退出'
@@ -86,12 +86,6 @@ if ($Action -eq 'Menu') {
 }
 $mutate=$Action -in 'Install','Restore'
 if ($mutate) {Assert-MgClosed}
-if ($Action -in 'Install','Check') {
-    $acf=Join-Path $root '..\..\appmanifest_2131680.acf'
-    if ((Test-Path -LiteralPath $acf) -and (Get-Content -Raw -LiteralPath $acf) -notmatch '"buildid"\s+"20367927"') {
-        throw 'Steam BuildID 不匹配。请等待对应版本的补丁。'
-    }
-}
 $jobs=foreach ($game in 'mg1','mg2') {
     $meta=$manifest.games.$game
     $file=Join-Path $root "fr\stage\$game\cache\ovr_stm\ovr_eu\english.raw"
@@ -99,7 +93,7 @@ $jobs=foreach ($game in 'mg1','mg2') {
     $bytes=[IO.File]::ReadAllBytes($file)
     $current=Get-ByteHash $bytes
     $patched=$current -eq $meta.zh
-    if (!$patched -and $current -ne $meta.en) {throw "$game 资源不匹配。未覆盖未知文件。"}
+    if (!$patched -and $current -ne $meta.en) {throw "$game 的 english.raw SHA-256 与原版及本补丁均不匹配，未覆盖文件。实际值为 $current"}
     $saved=Test-Path -LiteralPath $backup
     if ($saved -and (Get-LocalHash $backup) -ne $meta.en) {throw "$game 备份异常。请保留文件并核查。"}
     $state=if ($patched) {'中文'} else {'英文'}

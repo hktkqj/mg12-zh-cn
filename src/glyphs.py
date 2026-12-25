@@ -17,12 +17,6 @@ def face(size):
         tt.save(stream)
     return ImageFont.truetype(BytesIO(stream.getvalue()),size),chars,hashlib.sha256(data).hexdigest()
 
-def png(image):
-    buf = BytesIO()
-    image.save(buf, format="PNG")
-    return buf.getvalue()
-
-
 def pixels(data):
     if len(data) != 144:
         raise ValueError("单个字形必须为 144 字节")
