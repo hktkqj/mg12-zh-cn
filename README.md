@@ -12,7 +12,7 @@
 
 ## 玩家安装
 
-1. 从项目的 GitHub Releases 下载 `MG12-ZH-CN-v0.1.0-rc.2-steam20367927.zip` 和同名的 `.sha256` 校验文件。GitHub 自动生成的 Source code 仅供开发。
+1. 从 [GitHub Releases](https://github.com/hktkqj/mg12-zh-cn/releases) 下载 `MG12-ZH-CN-v0.1.0-rc.2-steam20367927.zip` 和同名的 `.sha256` 校验文件。GitHub 自动生成的 Source code 仅供开发。
 2. 核对 SHA-256。退出两作和合集启动器。用 Steam 的“浏览本地文件”定位包含 `METAL GEAR.exe` 的游戏根目录。
 3. 将 ZIP 解压到游戏根目录，得到 `MG12-ZH\Start.cmd`。运行它并选 **1** 安装。工具校验两作，备份原件后写入本地生成的中文资源。
 4. 正常启动合集，选择 MG1 或 MG2，再选 **English**。启动器不会出现新的语言选项。
@@ -35,7 +35,7 @@
 - [汉化复盘与资源格式](docs/engineering.md)记录实际加载路径、标题乱码原因、编码、四种字号和排版验证。
 - [从源码构建和测试](docs/build.md)说明如何用个人持有的原始文件生成差分包。
 - [中文术语表](data/glossary.tsv)与 [翻译维护指南](docs/translation.md)供校对和改稿，包含剧情信息。
-- [发布检查表](docs/publishing.md)与 [本版发布说明](docs/release-notes.md)供维护者使用。
+- [发布指南](docs/publishing.md)与[本版发布说明](docs/release-notes.md)供维护者使用，可在 [GitHub Actions](https://github.com/hktkqj/mg12-zh-cn/actions/workflows/release.yml) 查看测试和发布进度。
 
 反馈问题时请写明游戏、BuildID、补丁版本、场景或无线电频率、复现步骤。请勿附上完整游戏文件、存档、进程转储或个人信息。
 
