@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff binary
+*.cmd text eol=crlf
+# Preserve upstream notices byte-for-byte and empty trailing TSV columns.
+licenses/*.txt -text -whitespace
+data/glossary.tsv -text whitespace=-blank-at-eol
