@@ -2,9 +2,9 @@
 
 适用于 Steam 版 **METAL GEAR & METAL GEAR 2: SOLID SNAKE** 游戏本体。通过英文 EU 资源加载简体中文，保留复古点阵字体。非官方项目，需自行拥有对应游戏。
 
-| 候选版本 | 资源基准 | 使用环境 | 游戏语言 |
+| 正式版本 | 资源基准 | 使用环境 | 游戏语言 |
 |---|---|---|---|
-| v0.1.0-rc.2 | AppID 2131680 · Build 20367927 | Windows 11 · PowerShell 7 | **English** |
+| [v0.1.0](https://github.com/hktkqj/mg12-zh-cn/releases/tag/v0.1.0) | AppID 2131680 · Build 20367927 | Windows 11 · PowerShell 7 | **English** |
 
 安装器按两作 `english.raw` 的 SHA-256 判断兼容性，不读取 Steam BuildID。游戏更新后，只要两份资源都匹配就能通过资源检查。其他构建的实机表现仍需验证。
 
@@ -12,7 +12,7 @@
 
 ## 玩家安装
 
-1. 从 [GitHub Releases](https://github.com/hktkqj/mg12-zh-cn/releases) 下载 `MG12-ZH-CN-v0.1.0-rc.2-steam20367927.zip` 和同名的 `.sha256` 校验文件。GitHub 自动生成的 Source code 仅供开发。
+1. 下载 [v0.1.0 玩家补丁 ZIP](https://github.com/hktkqj/mg12-zh-cn/releases/download/v0.1.0/MG12-ZH-CN-v0.1.0-steam20367927.zip) 和 [SHA-256 校验文件](https://github.com/hktkqj/mg12-zh-cn/releases/download/v0.1.0/MG12-ZH-CN-v0.1.0-steam20367927.zip.sha256)。GitHub 自动生成的 Source code 仅供开发。
 2. 核对 SHA-256。退出两作和合集启动器。用 Steam 的“浏览本地文件”定位包含 `METAL GEAR.exe` 的游戏根目录。
 3. 将 ZIP 解压到游戏根目录，得到 `MG12-ZH\Start.cmd`。运行它并选 **1** 安装。工具校验两作，备份原件后写入本地生成的中文资源。
 4. 正常启动合集，选择 MG1 或 MG2，再选 **English**。启动器不会出现新的语言选项。

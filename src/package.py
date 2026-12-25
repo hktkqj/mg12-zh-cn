@@ -11,7 +11,7 @@ from delta import MAGIC, apply, make_delta
 from mgraw import DATA, GAMES, as_json, load_json, require, sha
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "v0.1.0-rc.2"
+VERSION = "v0.1.0"
 NAME = f"MG12-ZH-CN-{VERSION}-steam20367927.zip"
 FILES = {
     "README.md": "installer/README.md",

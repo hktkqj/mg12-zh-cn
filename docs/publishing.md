@@ -15,7 +15,7 @@
 3. 按[构建指南](build.md)在本机运行单元测试、构建及 `tests/smoke.py` 安装恢复测试。使用本次提交对应的 ZIP 和同名 `.sha256`，不要混用旧版附件。保留本地 SHA-256 供最后确认。
 
 ```powershell
-$tag = 'v0.1.0-rc.2'
+$tag = 'v0.1.0'
 $zip = ".\dist\MG12-ZH-CN-$tag-steam20367927.zip"
 python -B -X utf8 .\src\package.py --verify $zip
 Get-FileHash -Algorithm SHA256 -LiteralPath $zip
